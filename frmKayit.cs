@@ -1,0 +1,48 @@
+﻿using System;
+using System.Windows.Forms;
+using System.Data.SqlClient;
+using System.Data;
+
+
+namespace hastaTakipSistemi
+{
+    public partial class frmKayit : Form
+    {
+        public frmKayit()
+        {
+            InitializeComponent();
+        }
+        frmSqlBaglanti bgl=new frmSqlBaglanti();
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnKayit_Click(object sender, EventArgs e)
+        {
+            if(txtKulAdi.Text!="" &&txtSifre.Text != "")
+            {
+                SqlCommand kayit = new SqlCommand("kayitOl",bgl.baglan());
+                kayit.CommandType = CommandType.StoredProcedure;
+                kayit.Parameters.AddWithValue("kulAdi",txtKulAdi.Text);
+                kayit.Parameters.AddWithValue("sifre", txtSifre.Text);
+                kayit.ExecuteNonQuery();
+                MessageBox.Show("Kayıt İşlemi Başarılı.","Kayıt Başarılı",MessageBoxButtons.OK,MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Lütfen tüm alanları doldurunuz.","Hata",MessageBoxButtons.OK,MessageBoxIcon.Error);
+            }
+        }
+
+        private void frmKayit_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
